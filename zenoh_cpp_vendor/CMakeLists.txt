@@ -31,7 +31,7 @@ else()
   # Coordinated Hiroz/ROS core: Zenoh 1.10.2 plus reviewed transport fixes.
   # The wrapper's manifests and opaque-type generator pin the same full core SHA.
   # Entity destruction uses upstream rmw_zenoh #994; no core drain bypass is used.
-  set(zenoh_c_commit 7a957196e86743cceff2a4af7e222d6c72b975b6)
+  set(zenoh_c_commit 7e17ba62fffecdf25eaa4d85d8bad3254afbda9a)
   if(CARGO_VERSION VERSION_LESS "1.88")
     message(FATAL_ERROR "The coordinated Zenoh 1.10.2 candidate requires Rust >= 1.88; found ${CARGO_VERSION}")
   endif()
