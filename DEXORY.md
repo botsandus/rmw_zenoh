@@ -8,9 +8,11 @@ Entity shutdown includes upstream `ros2/rmw_zenoh#994`, applied separately from
 the dependency update. It destroys middleware entities on the application thread
 and preserves callback draining instead of relying on the older core bypass.
 
-The vendor package pins Zenoh-C `3eab5140522a61b7de328a58d2e0ba4f7e565b38` and Zenoh-C++
+The vendor package pins Zenoh-C `b5811493161044b9459df22916c252b9cf1c88c2` and Zenoh-C++
 `20eb0bef670e150d3750ca0739dcb28cd7909e2e`. Zenoh-C pins core
-`0acbd21e9358c50e4b129111f024b7576c589889`.
+`5ebf674f3ab2059e9bc43ab49f22e1616c6be02c`.
+That core is the coordinated candidate `0acbd21e9358c50e4b129111f024b7576c589889` plus
+the SHM garbage-collect retry fix (upstream zenoh #2892); see its `DEXORY.md`.
 Build both `rmw_zenoh_cpp` and `rmw_zenohd` from this vendor cohort.
 
 This branch is for interoperability qualification. Source pins alone do not
