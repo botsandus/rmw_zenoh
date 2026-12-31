@@ -489,6 +489,14 @@ rmw_ret_t PublisherData::publish(
   const void * ros_message,
   ShmContext * shm)
 {
+  // Count before locking mutex_: GraphCache locks its graph mutex to count, and
+  // it calls event callbacks that lock mutex_ while it holds that graph mutex.
+  size_t total_matched = 0;
+  if (is_buffer_aware_ && graph_cache_) {
+    graph_cache_->publisher_count_matched_subscriptions(
+      entity_->topic_info().value(), &total_matched);
+  }
+
   std::lock_guard<std::mutex> lock(mutex_);
   if (is_shutdown_) {
     RMW_SET_ERROR_MSG("Unable to publish as the publisher has been shutdown.");
@@ -503,11 +511,6 @@ rmw_ret_t PublisherData::publish(
   //     Buffer-aware subscribers also have a base-key subscription so they
   //     will still receive the message via standard deserialization.
   if (is_buffer_aware_) {
-    size_t total_matched = 0;
-    if (graph_cache_) {
-      graph_cache_->publisher_count_matched_subscriptions(
-        entity_->topic_info().value(), &total_matched);
-    }
     if (total_matched <= discovered_subscribers_.size()) {
       return publish_buffer_aware(ros_message, shm);
     }
